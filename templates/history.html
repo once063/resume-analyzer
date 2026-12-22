@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}历史记录 · AI 简历分析{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>历史记录</h1>
+    <p class="sub">只显示你自己的分析记录</p>
+  </div>
+  <a class="btn btn-small btn-ghost" href="{{ url_for('index') }}">← 返回工作台</a>
+</div>
+
+<div class="card">
+  {% if records %}
+  <div class="table-wrap">
+    <table class="records">
+      <thead>
+        <tr><th>时间</th><th>简历文件</th><th>评分</th><th>总评摘要</th><th>来源</th><th>操作</th></tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td class="nowrap">{{ r.created_at }}</td>
+          <td>{{ r.filename }}</td>
+          <td><span class="score-pill">{{ r.score if r.score is not none else '—' }}</span></td>
+          <td class="summary-cell">{{ r.summary }}</td>
+          <td>{% if r.mode == 'mock' %}<span class="badge badge-demo">演示</span>{% else %}<span class="badge badge-live">大模型</span>{% endif %}</td>
+          <td class="nowrap"><a class="link" href="{{ url_for('detail', analysis_id=r.id) }}">查看详情</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">
+    <p>还没有分析记录。</p>
+    <a class="btn" href="{{ url_for('index') }}">去上传第一份简历</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

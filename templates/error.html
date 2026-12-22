@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}出错了 · AI 简历分析{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="card auth-card center">
+    <div class="error-icon">!</div>
+    <h1>无法访问</h1>
+    <p class="sub">{{ message }}</p>
+    <a class="btn" href="{{ url_for('index') }}">返回工作台</a>
+  </div>
+</div>
+{% endblock %}

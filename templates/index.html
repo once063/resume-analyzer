@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}工作台 · AI 简历分析{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>简历分析工作台</h1>
+    <p class="sub">上传简历 → 核对正文 → 填写岗位 → 获取分析</p>
+  </div>
+  <a class="btn btn-small btn-ghost" href="{{ url_for('history') }}">查看历史记录 →</a>
+</div>
+
+<ol class="steps" id="steps">
+  <li class="step active" data-step="1"><span>1</span> 上传简历</li>
+  <li class="step" data-step="2"><span>2</span> 核对正文</li>
+  <li class="step" data-step="3"><span>3</span> 分析结果</li>
+</ol>
+
+<section class="card step-card" id="step1">
+  <h2>上传简历</h2>
+  <p class="muted">支持 .txt / .pdf / .docx（Word），最大 5MB</p>
+  <div class="upload-zone" id="dropZone">
+    <div class="upload-empty" id="uploadEmpty">
+      <div class="upload-icon">↑</div>
+      <p>点击选择文件，或把文件拖到这里</p>
+      <input type="file" id="fileInput" accept=".txt,.pdf,.docx" hidden>
+      <button type="button" class="btn btn-small" id="pickBtn">选择文件</button>
+    </div>
+    <div class="file-card" id="fileCard" hidden>
+      <div class="file-type" id="fileType">TXT</div>
+      <div class="file-detail">
+        <strong id="fileName"></strong>
+        <span id="fileMeta"></span>
+      </div>
+      <button type="button" class="file-remove" id="removeBtn" title="移除文件">×</button>
+    </div>
+  </div>
+  <div class="action-row">
+    <button class="btn" id="uploadBtn" disabled>上传并提取文字</button>
+    <span class="hint" id="uploadHint"></span>
+  </div>
+  <div class="alert" id="uploadError" hidden></div>
+</section>
+
+<section class="card step-card" id="step2" hidden>
+  <h2>核对正文并填写岗位</h2>
+  <p class="muted">提取结果可能带有页眉页脚或识别错误，请修改成你希望用于分析的文字</p>
+  <label class="field">
+    <span>简历正文</span>
+    <textarea id="resumeText" rows="14" spellcheck="false"></textarea>
+  </label>
+  <label class="field">
+    <span>岗位描述（可选）</span>
+    <textarea id="jobDescription" rows="6" placeholder="粘贴岗位职责与要求；留空则做通用简历分析"></textarea>
+  </label>
+  <div class="action-row">
+    <button class="btn" id="analyzeBtn">开始 AI 分析</button>
+    <span class="hint" id="analyzeHint"></span>
+  </div>
+  <div class="alert" id="analyzeError" hidden></div>
+</section>
+
+<section class="card step-card" id="step3" hidden>
+  <div class="result-head">
+    <div class="score-ring" id="scoreRing">
+      <div class="score-inner"><strong id="scoreValue">0</strong><span>综合评分</span></div>
+    </div>
+    <div class="result-head-text">
+      <h2>分析结果</h2>
+      <span class="badge badge-demo" id="modeBadge" hidden>演示模式</span>
+      <p class="summary" id="summaryText"></p>
+    </div>
+  </div>
+  <div class="result-grid">
+    <div class="result-col">
+      <h3 class="col-title good">优点</h3>
+      <ul id="strengthsList" class="result-list"></ul>
+    </div>
+    <div class="result-col">
+      <h3 class="col-title bad">不足</h3>
+      <ul id="weaknessesList" class="result-list"></ul>
+    </div>
+    <div class="result-col">
+      <h3 class="col-title tip">建议</h3>
+      <ul id="suggestionsList" class="result-list"></ul>
+    </div>
+  </div>
+  <div class="action-row">
+    <a class="btn btn-small btn-ghost" id="detailLink" href="#">查看完整详情</a>
+    <a class="btn btn-small btn-ghost" href="{{ url_for('history') }}">去历史记录</a>
+    <button class="btn btn-small btn-ghost" id="againBtn" type="button">再分析一份</button>
+  </div>
+</section>
+
+<div class="loading" id="loading" hidden>
+  <div class="spinner"></div>
+  <span id="loadingText">正在分析，请稍候…</span>
+</div>
+{% endblock %}

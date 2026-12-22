@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}分析详情 · AI 简历分析{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>分析详情</h1>
+    <p class="sub">{{ record.created_at }} · {{ record.filename }}</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn btn-small btn-ghost" href="{{ url_for('download', analysis_id=record.id) }}">下载原简历</a>
+    <a class="btn btn-small btn-ghost" href="{{ url_for('history') }}">← 返回列表</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="result-head">
+    <div class="score-ring" style="--score: {{ record.score or 0 }}">
+      <div class="score-inner"><strong>{{ record.score if record.score is not none else '—' }}</strong><span>综合评分</span></div>
+    </div>
+    <div class="result-head-text">
+      <h2>总体评价</h2>
+      {% if record.mode == 'mock' %}<span class="badge badge-demo">演示模式</span>{% else %}<span class="badge badge-live">大模型分析</span>{% endif %}
+      <p class="summary">{{ record.summary }}</p>
+    </div>
+  </div>
+  <div class="result-grid">
+    <div class="result-col"><h3 class="col-title good">优点</h3><ul class="result-list">{% for x in record.strengths %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="result-col"><h3 class="col-title bad">不足</h3><ul class="result-list">{% for x in record.weaknesses %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    <div class="result-col"><h3 class="col-title tip">建议</h3><ul class="result-list">{% for x in record.suggestions %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  </div>
+</div>
+
+<div class="card mt">
+  <h2>本次分析使用的岗位描述</h2>
+  <div class="quote">{{ record.job_description or '（未填写，采用通用分析）' }}</div>
+</div>
+
+<div class="card mt">
+  <h2>本次分析使用的简历正文</h2>
+  <div class="quote prewrap">{{ record.resume_text }}</div>
+</div>
+{% endblock %}

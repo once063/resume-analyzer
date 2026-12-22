@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI 简历分析{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">AI</span> 简历分析</a>
+      <nav class="nav">
+        {% if session.get('user_id') %}
+          <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' else '' }}">工作台</a>
+          <a href="{{ url_for('history') }}" class="{{ 'active' if request.endpoint in ('history', 'detail') else '' }}">历史记录</a>
+          <span class="user-chip">{{ session.get('username') }}</span>
+          <a href="{{ url_for('logout') }}" class="nav-muted">退出</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">登录</a>
+          <a href="{{ url_for('register') }}" class="btn btn-small">注册</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">AI 简历分析系统 · Flask + SQLite + OpenAI 兼容接口</footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
